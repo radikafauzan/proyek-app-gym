@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu gerakan gym</title>
+<meta name="claude:search" content="Katalog gerakan gym dalam bahasa Indonesia untuk dada, lengan, bahu, perut, kaki, dan punggung. Pilih bagian tubuh, lalu buka gerakan untuk melihat cara melakukan, set, repetisi, dan kesalahan umum.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--card:#fff;--ink:#181c22;--mut:#59616d;--line:#cfd4da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171a1f;--card:#22272e;--ink:#edf0f3;--mut:#a4adb9;--line:#39404a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171a1f;--card:#22272e;--ink:#edf0f3;--mut:#a4adb9;--line:#39404a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;line-height:1.1}
+h1{font-size:2.4rem}h2{font-size:1.7rem;margin:20px 0 10px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button{background:var(--card);border:1px solid var(--line);border-bottom:6px solid var(--c);border-radius:6px;padding:10px;font-weight:600}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+article{background:var(--card);border-left:8px solid var(--c);border-radius:4px;margin-bottom:10px}
+article>button{width:100%;text-align:left;background:none;border:0;padding:14px}
+article b{display:block;font-size:1.1rem}
+small{color:var(--mut);font-size:.9rem}
+.d{padding:0 14px 14px}.d p{margin:8px 0}
+a{color:inherit;font-weight:600}
+</style>
+</head>
+<body>
+<main id="app" v-cloak>
+  <h1>Latihan apa hari ini?</h1>
+  <nav aria-label="Bagian tubuh">
+    <button v-for="g in grup" :key="g.n" :style="{'--c':g.c}" :aria-pressed="g.n===aktif.n" @click="pilih(g)">{{g.n}}</button>
+  </nav>
+  <h2>Gerakan {{aktif.n.toLowerCase()}}</h2>
+  <article v-for="x in aktif.l" :key="x[0]" :style="{'--c':aktif.c}">
+    <button :aria-expanded="buka===x[0]" @click="buka=buka===x[0]?'':x[0]">
+      <b>{{x[0]}}</b><small>{{x[1]}}, {{x[2]}}</small>
+    </button>
+    <div class="d" v-if="buka===x[0]">
+      <p><strong>Cara:</strong> {{x[3]}}</p>
+      <p><strong>Hindari:</strong> {{x[4]}}</p>
+      <a :href="'https://www.youtube.com/results?search_query='+encodeURIComponent(x[0]+' proper form')" target="_blank" rel="noopener">Cari video contoh di YouTube</a>
+    </div>
+  </article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
+<script>
+const grup=[
+{n:'Dada',c:'#d63a3a',l:[
+['Bench press','Barbell','4 set × 6–10','Berbaring, belikat ditarik ke belakang. Turunkan bar ke tengah dada, lalu dorong ke atas.','Memantulkan bar di dada atau mengangkat pinggul.'],
+['Incline dumbbell press','Dumbbell','3 set × 8–12','Bangku miring sekitar 30°. Dorong dumbbell dari sisi dada atas.','Bangku terlalu tegak sehingga bahu yang bekerja.'],
+['Push-up','Tanpa alat','3 set × 10–20','Tubuh lurus, turunkan dada mendekati lantai, lalu dorong.','Pinggul turun atau siku terbuka lebar.'],
+['Cable fly','Kabel','3 set × 12–15','Siku sedikit ditekuk, satukan tangan di depan dada.','Menekuk siku terus sehingga jadi gerakan press.']]},
+{n:'Lengan',c:'#2b6fd1',l:[
+['Barbell curl','Barbell','3 set × 8–12','Siku menempel di sisi badan, angkat bar lalu turunkan perlahan.','Mengayun punggung.'],
+['Hammer curl','Dumbbell','3 set × 10–12','Telapak saling berhadapan, angkat sampai dekat bahu.','Siku bergerak maju.'],
+['Triceps pushdown','Kabel','3 set × 10–15','Siku diam di sisi badan, luruskan lengan ke bawah.','Mendorong dengan berat badan.'],
+['Overhead triceps extension','Dumbbell','3 set × 10–12','Pegang beban di atas kepala, tekuk siku ke belakang, lalu luruskan.','Siku melebar dan pinggang melengkung.']]},
+{n:'Bahu',c:'#d99a00',l:[
+['Overhead press','Barbell','4 set × 6–10','Kencangkan perut, dorong bar dari bahu atas ke atas kepala.','Melengkungkan pinggang.'],
+['Lateral raise','Dumbbell','3 set × 12–15','Angkat lengan ke samping sampai setinggi bahu.','Beban terlalu berat sampai harus diayun.'],
+['Rear delt fly','Dumbbell','3 set × 12–15','Condongkan badan, buka lengan ke samping.','Menegakkan badan saat mengangkat.'],
+['Face pull','Kabel','3 set × 12–15','Tarik tali ke arah wajah dengan siku tinggi.','Siku turun sehingga jadi rowing.']]},
+{n:'Perut',c:'#2e9250',l:[
+['Plank','Tanpa alat','3 set × 30–60 detik','Bertumpu pada lengan bawah, tubuh lurus, napas teratur.','Pinggul turun atau terlalu naik.'],
+['Crunch','Tanpa alat','3 set × 15–20','Angkat bahu dari lantai dengan mendekatkan rusuk ke pinggul.','Menarik leher dengan tangan.'],
+['Lying leg raise','Tanpa alat','3 set × 10–15','Punggung bawah menempel, angkat dan turunkan kaki perlahan.','Punggung bawah terangkat.'],
+['Russian twist','Tanpa alat','3 set × 20','Duduk condong ke belakang, putar badan kiri dan kanan.','Hanya menggerakkan tangan.']]},
+{n:'Kaki',c:'#7b4fc4',l:[
+['Squat','Barbell','4 set × 6–10','Kaki selebar bahu, turunkan pinggul, dorong lewat tengah telapak.','Lutut masuk ke dalam atau tumit terangkat.'],
+['Leg press','Mesin','3 set × 10–12','Turunkan beban terkendali, lalu dorong tanpa mengunci lutut.','Pinggul terangkat dari bantalan.'],
+['Romanian deadlift','Barbell','3 set × 8–10','Dorong pinggul ke belakang, bar dekat kaki, punggung netral.','Punggung membungkuk.'],
+['Calf raise','Tanpa alat','3 set × 15–20','Jinjit setinggi mungkin, tahan sebentar, turunkan.','Memantul terlalu cepat.']]},
+{n:'Punggung',c:'#d8641c',l:[
+['Lat pulldown','Kabel','3 set × 8–12','Tarik bar ke dada atas dengan siku mengarah ke bawah.','Menarik bar ke belakang leher.'],
+['Pull-up','Palang','3 set × semampunya','Gantung penuh, tarik sampai dagu melewati palang.','Mengayun badan.'],
+['Seated cable row','Kabel','3 set × 10–12','Dada tegak, tarik pegangan ke perut, rapatkan belikat.','Badan maju mundur berlebihan.'],
+['One-arm dumbbell row','Dumbbell','3 set × 8–12','Satu tangan bertumpu di bangku, tarik beban ke arah pinggul.','Memutar badan.']]}
+];
+Vue.createApp({
+  data(){return{grup,aktif:grup[0],buka:''}},
+  methods:{pilih(g){this.aktif=g;this.buka=''}}
+}).mount('#app');
+</script>
+</body>
+</html>
